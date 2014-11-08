@@ -35,7 +35,18 @@ The available options are the followings:
 
  * **Import filters to use by default**: For further import customization there is a filtering mechanism provided for Massif in addition to the previously introduced import modes. The basic idea was to decide whether the containments of certain SubSystem should be represented in the imported EMF model based on the _block parameters_ of SubSystems.
 
+ * **Additional Matlab Path**: folder paths given here are added to Matlab path prior to model import. This setting allows the user to ensure that everything is available for Simulink to properly load the models and access their dependencies.
+ 
+ * **Startup Script names**: the scripts set here are run prior to model import.
+
 ### Model export
+The EMF representation stores all information to build up the Simulink model using only command line model manipulation commands. This process is more simple compared to importing, thus there are only basic parameters for export preferences.
+
+![Model Export Preference Page](screenshots/export_pref.png)
+
+ * **Default result model location**: This field allows the user to select default destination path for the exported models. 
+ * **Additional Matlab Path**: folder paths given here are added to Matlab path prior to model export.
+ * **Startup Script names**: the scripts set here are run prior to model export.
 
 
 ## Accessing Simulink models
