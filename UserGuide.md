@@ -1,1 +1,56 @@
 # User Guide
+
+## Introduction
+Massif is Matlab Simulink Integration Framework for Eclipse. Its purpose is to convert Simulink models to Eclipse-EMF models, and vice versa. This guide introduces the main features of the software for end-users. It also contains illustrative screenshots in order to ease the learning process and to show configuration settings. 
+
+## Installation
+
+As it is mostly apparent from its full name (Matlab Simulink Integration Framework for Eclipse), Massif is an Eclipse-based tool. To install it, follow the steps below:
+
+1. Download a Eclipse Modeling Tools. It is currently under the link http://www.eclipse.org/downloads/packages/eclipse-modeling-tools/lunasr1
+
+2. Install Massif components from the update site https://build.inf.mit.bme.hu/jenkins/job/Massif/lastSuccessfulBuild/artifact/releng/hu.bme.mit.massif.site/target/repository/
+
+To use the tool a licensed Matlab has to be installed. It is recommended to have R2012a or later. In addition, a a component named _MatlabServer_ can be downloaded from here to allow connection to a running Matlab https://build.inf.mit.bme.hu/jenkins/job/Massif/lastSuccessfulBuild/artifact/releng/massif.commandevaluation.server-package/ (more on that later in this guide)
+
+## Model importing and exporting
+In terms of Massif we speak about _model import_, when a Simulink model is converted to an EMF model. In case of a reverse process we speak about _model export_. In the following subsections we discuss the capabilities of Massif in case of importing and exporting.
+
+### Model import
+In Massif there is a predefined EMF metamodel for Simulink models. This makes it possible to represent Simulink models by an equivalent EMF model. The _importer module_ traverses the original models and programmatically collects the information about the model creates the corresponding representation as an instance model of the defined EMF metamodel.
+
+To access model import preferences go to _Window/Preferences/Simulink Preferences/Model Import Preferences_. 
+![Model Import Preference Page](screenshots/import_pref.png)
+
+The available options are the followings:
+* **Traverse mode**: In Simulink there are some modeling possibilities, which make the import process complex, and can lead to unexpectedly long import times, so that these cases require extra attention. One of these is the handling of blocks called _model reference blocks_. These can be used to embed an individual Simulink model to another model as though it was a single SubSystem. The first three options provide different import techniques for such model elements:
+ * The _Shallow_ mode means that when a model reference block is found, a model reference block is placed in the created EMF model, but the referenced model is not processed.
+  * The _Deep_ mode means that for each model reference block a new EMF model is created for the referenced model. Those models are saved under the same directory using the name of the referenced Simulink model.
+  * The _Flattening_ mode imports model reference blocks as though they were subsystems. This means, that the model reference is imported as a subsystem block, and the referenced model components are placed (copied) into the SubSystem.
+
+ In case of very large models the fourth option can significantly reduce time required for import. This mode provides the following:
+  * Referencing import: during import all blocks that have active links to a block in a library the full library is imported as an individual model, and for the model element the containments are not concerned.
+
+ * **Default result model location**: This field allows the user to select default destination path for the imported models. 
+
+ * **Import filters to use by default**: For further import customization there is a filtering mechanism provided for Massif in addition to the previously introduced import modes. The basic idea was to decide whether the containments of certain SubSystem should be represented in the imported EMF model based on the _block parameters_ of SubSystems.
+
+### Model export
+
+
+## Accessing Simulink models
+A possible way to work with Simulink is to parse the persisted model files. To mention a major problem with this approach is the format of the saved models might change over time (in 2012 the _.slx_ format appeared and became default instead of the _.mdl_), causing tools based on old Simulink files not to work seamlessly. For this reason Massif uses the Java interface of a running Matlab and discovers the model using Simulink model specific Matlab commands. This way it is independent from the format of the files in which models are stored. On the other hand it requires at least one running Matlab instance. Currently there are two Matlab Connectors supported, these are discussed below. 
+
+### MatlabControl
+One option is to use the open source MatlabControl (https://code.google.com/p/matlabcontrol/) Java API for Matlab. This is integrated to Massif, the user can select this in Eclipse under _Window/PreferencesSimulink preferences_.
+
+![MatlabControl](screenshots/matlabcontrol_pref.png)
+
+This connector handles Matlab sessions itself. Currently it operates the following way: opens a new Matlab instance, executes commands, and after its job finished closes Matlab. Connection or reconnection to a running Matlab session is not possible yet.
+
+### Command Evaluation Server (MatlabServer)
+Another option is to use an RMI client-server based solution to execute Matlab commands programmatically. This option can be selected under the preference setting shown in the figure below.
+
+![MatlabServer](screenshots/matlabserver_pref.png)
+
+This allows connection to an already opened Matlab. In order to do so, a _MatlabServer_ has to be started from within Matlab. After you downloaded the zip containing the MatlabServer, extract it to a folder on your computer, then make that folder as your current folder in Matlab. Create a java properties file named _matlabserverconfig.properties_ with the _serveraddress_ and _serverport_ parameters. For example, set `serveraddress = 127.0.0.1` and `serverport = 1098`. Run the _setup_remote_ script. On the screen it will print the registered service name, which is to be entered on the preference page in Eclipse. After this setup, the importer is ready to use.
