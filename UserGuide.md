@@ -39,6 +39,16 @@ The available options are the followings:
  
  * **Startup Script names**: the scripts set here are run prior to model import.
 
+To import a model, open the context menu of the _.mdl_ or _.slx_ file in the package explorer within Eclipse (right click on the file).
+
+![Model Import Menu](screenshots/import.png)
+
+If no default path is set in preferences a popup window will appear automatically to set the required parameters.
+
+![Model Export Popup](screenshots/import_popup.png)
+
+After the model is imported, a manual refresh might be needed on the destination folder to see the EMF model in the Eclipse package explorer.
+
 ### Model export
 The EMF representation stores all information to build up the Simulink model using only command line model manipulation commands. This process is more simple compared to importing, thus there are only basic parameters for export preferences.
 
@@ -47,6 +57,16 @@ The EMF representation stores all information to build up the Simulink model usi
  * **Default result model location**: This field allows the user to select default destination path for the exported models. 
  * **Additional Matlab Path**: folder paths given here are added to Matlab path prior to model export.
  * **Startup Script names**: the scripts set here are run prior to model export.
+
+To start an export, open the context menu for a _.simulink_ file in the package explorer (right click on the file). The export menu entry is shown in the bicture below.
+
+![Model Export Menu](screenshots/export.png)
+
+If no default export path was set previously in preferences, a popup window will appear and the path can be selected.
+
+![Model Export Popup](screenshots/export_popup.png)
+
+Please note that no model with the same name as the exported model should be available on the Matlab path at the time of export. This case Matlab would open that model and edit that, instead of creating a new one.
 
 
 ## Accessing Simulink models
