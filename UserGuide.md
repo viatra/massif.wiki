@@ -5,16 +5,16 @@ Massif is Matlab Simulink Integration Framework for Eclipse. Its purpose is to c
 
 ## Installation
 
-As it is mostly apparent from its full name (Matlab Simulink Integration Framework for Eclipse), Massif is an Eclipse-based tool. To install it, follow the steps below:
+As it is mostly apparent from its full name (Matlab Simulink Integration Framework for Eclipse), Massif is an Eclipse-based tool. For installing just follow these steps:
 
 1. Download a Eclipse Modeling Tools. It is currently under the link http://www.eclipse.org/downloads/packages/eclipse-modeling-tools/lunasr1
 
 2. Install Massif components from the update site https://build.inf.mit.bme.hu/jenkins/job/Massif/lastSuccessfulBuild/artifact/releng/hu.bme.mit.massif.site/target/repository/
 
-To use the tool a licensed Matlab has to be installed. It is recommended to have R2012a or later. In addition, a a component named _MatlabServer_ can be downloaded from here to allow connection to a running Matlab https://build.inf.mit.bme.hu/jenkins/job/Massif/lastSuccessfulBuild/artifact/releng/massif.commandevaluation.server-package/ (more on that later in this guide)
+To use the tool a licensed Matlab has to be installed. It is recommended to have R2012a or later. In addition, based on the selected communication mean with the Matlab instance a special component named _MatlabServer_ are needed to be downloaded for the RMI based Matlab Evaluation Server  https://build.inf.mit.bme.hu/jenkins/job/Massif/lastSuccessfulBuild/artifact/releng/massif.commandevaluation.server-package/ (details on its integration is discussed later on).
 
 ## Model importing and exporting
-In terms of Massif we speak about _model import_, when a Simulink model is converted to an EMF model. In case of a reverse process we speak about _model export_. In the following subsections we discuss the capabilities of Massif in case of importing and exporting.
+In terms of Massif we speak about _model import_, when a Simulink model is converted to an EMF model. In case of a reverse process we speak about _model export_. The following subsections highlight the importing and exporting capabilities of Massif.
 
 ### Model import
 In Massif there is a predefined EMF metamodel for Simulink models. This makes it possible to represent Simulink models by an equivalent EMF model. The _importer module_ traverses the original models and programmatically collects the information about the model creates the corresponding representation as an instance model of the defined EMF metamodel.
