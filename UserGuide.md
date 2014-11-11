@@ -34,13 +34,13 @@ The available options are the followings:
  In case of very large models we provide a fourth option that can significantly reduce the import time. This mode provides the following:
   * _Referencing import_: during import all libraries are imported only once (the first they are traversed) and whenever there is a block that has a library reference to an already imported library only a referencing subsytem is created pointing to the library. 
 
- * **Default result model location**: This field allows the user to select default destination path for the imported models. 
+**Default result model location**: This field allows the user to select default destination path for the imported models. 
 
- * **Import filters to use by default**: For further import customization there is a filtering mechanism provided for Massif in addition to the previously introduced import modes. The basic idea was to decide whether the containments of certain SubSystem should be represented in the imported EMF model based on the _block parameters_ of SubSystems.
+**Import filters to use by default**: For further import customization there is a filtering mechanism provided for Massif in addition to the previously introduced import modes. The basic idea was to decide whether the containments of certain SubSystem should be represented in the imported EMF model based on the _block parameters_ of SubSystems.
 
- * **Additional Matlab Path**: folder paths given here are added to Matlab path prior to model import. This setting allows the user to ensure that everything is available for Simulink to properly load the models and access their dependencies.
+**Additional Matlab Path**: folder paths given here are added to Matlab path prior to model import. This setting allows the user to ensure that everything is available for Simulink to properly load the models and access their dependencies.
  
- * **Startup Script names**: the scripts set here are run prior to model import.
+**Startup Script names**: the scripts set here are run prior to model import.
 
 To import a model, open the context menu of the _.mdl_ or _.slx_ file in the package explorer within Eclipse (right click on the file).
 
