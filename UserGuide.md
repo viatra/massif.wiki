@@ -20,19 +20,19 @@ In terms of Massif we speak about _model import_, when a Simulink model is conve
 
 ### Model import
 
-In Massif we defined a specific EMF metamodel for describing the Simulink modeling capabilities. This Ecore representation makes it possible to represent Simulink systems/libraries directly with all their attributes and structural components in EMF. The _importer module_ traverses the original system/library and programmatically collects all relevant information and creates the corresponding representation as an instance model of the defined EMF metamodel.
+In Massif we defined a specific EMF metamodel for describing the Simulink modeling capabilities. This Ecore representation was defined to capture the super structure of the Matlab modeling language and thus provides a general representation for any Matlab systems and library. The _importer module_ is responsible to create the EMF instance model based on a single traversal on the original Matlab representation. 
 
-To access the model import preferences go to _Window/Preferences/Simulink Preferences/Model Import Preferences_. 
+How this traversal is configured is defined in the model import preferences in _Window/Preferences/Simulink Preferences/Model Import Preferences_. 
 ![Model Import Preference Page](screenshots/import_pref.png)
 
-Within the preferences pages youThe available options are the followings:
-* **Traverse mode**: In Simulink there are some modeling possibilities, which make the import process complex, and can lead to unexpectedly long import times, so that these cases require extra attention. One of these is the handling of blocks called _model reference blocks_. These can be used to embed an individual Simulink model to another model as though it was a single SubSystem. The first three options provide different import techniques for such model elements:
+The available options are the followings:
+* **Traverse mode**: In Simulink there are some modeling possibilities, which make the import process complex, and can lead to unexpectedly long import times, so that these cases require extra attention. One of these is the handling of blocks called _model reference blocks_. These can be used to embed an individual Simulink model to another model as though it was a single SubSystem. The first three options provide different import techniques for such special model elements:
  * The _Shallow_ mode means that when a model reference block is found, a model reference block is placed in the created EMF model, but the referenced model is not processed.
   * The _Deep_ mode means that for each model reference block a new EMF model is created for the referenced model. Those models are saved under the same directory using the name of the referenced Simulink model.
   * The _Flattening_ mode imports model reference blocks as though they were subsystems. This means, that the model reference is imported as a subsystem block, and the referenced model components are placed (copied) into the SubSystem.
 
- In case of very large models the fourth option can significantly reduce time required for import. This mode provides the following:
-  * Referencing import: during import all blocks that have active links to a block in a library the full library is imported as an individual model, and for the model element the containments are not concerned.
+ In case of very large models we provide a fourth option that can significantly reduce the import time. This mode provides the following:
+  * _Referencing import_: during import all libraries are imported only once (the first they are traversed) and whenever there is a block that has a library reference to an already imported library only a referencing subsytem is created pointing to the library. 
 
  * **Default result model location**: This field allows the user to select default destination path for the imported models. 
 
