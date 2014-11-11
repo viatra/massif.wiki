@@ -84,4 +84,22 @@ Another option is to use an RMI client-server based solution to execute Matlab c
 
 ![MatlabServer](screenshots/matlabserver_pref.png)
 
-This allows connection to an already opened Matlab. In order to do so, a _MatlabServer_ has to be started from within Matlab. After you downloaded the zip containing the MatlabServer, extract it to a folder on your computer, then make that folder as your current folder in Matlab. Create a java properties file named _matlabserverconfig.properties_ with the _serveraddress_ and _serverport_ parameters. For example, set `serveraddress = 127.0.0.1` and `serverport = 1098`. Run the _setup_remote_ script. On the screen it will print the registered service name, which is to be entered on the preference page in Eclipse. After this setup, the importer is ready to use.
+This allows connection to an already opened Matlab. In order to do so, a _MatlabServer_ has to be started from within Matlab. After you downloaded the zip containing the MatlabServer, extract it to a folder on your computer, then make that folder as your current folder in Matlab. Create a java properties file named _matlabserverconfig.properties_ with the _serveraddress_ and _serverport_ parameters. For example, set `serveraddress = 127.0.0.1` and `serverport = 1098`. Run the _setup_remote_ script. On the screen it will print the registered service name, which has to be entered on the preference page in Eclipse. If everything works well, you should get an output similar to the followings:
+
+```
+>> setup_remote
+Configuration path not provided, considering the following path: PATH\matlabserverconfig.properties
+
+Host address = 127.0.0.1
+Host port: 1098
+Debug mode: null
+Starting Matlab RMI Server...
+
+Address = 127.0.0.1
+port = 1098
+serviceName = MatlabModelProviderr2012a480
+
+Matlab RMI Server Started!
+```
+
+After this setup, the importer is ready to use.
