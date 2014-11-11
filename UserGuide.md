@@ -32,17 +32,17 @@ The available options are the followings:
   * The _Flattening_ mode imports model reference blocks as though they were subsystems. This means, that the model reference is imported as a subsystem block, and the referenced model components are placed (copied) into the SubSystem.
 
  In case of very large models we provide a fourth option that can significantly reduce the import time. This mode provides the following:
-  * _Referencing import_: during import all libraries are imported only once (the first they are traversed) and whenever there is a block that has a library reference to an already imported library only a referencing subsytem is created pointing to the library. 
+  * _Referencing import_: during import all libraries are imported only once (the first they are traversed) and whenever there is a block that has a library reference to an already imported library only a referencing subsytem is created pointing to the corresponding library. 
 
-* **Default result model location**: This field allows the user to select default destination path for the imported models. 
+* **Default result model location**: This field allows the user to select a default destination path for the imported models. 
 
-* **Import filters to use by default**: For further import customization there is a filtering mechanism provided for Massif in addition to the previously introduced import modes. The basic idea was to decide whether the containments of certain SubSystem should be represented in the imported EMF model based on the _block parameters_ of SubSystems.
+* **Import filters to use by default**: For further import customization there is a filtering mechanism provided by Massif in addition to the previously introduced import modes. The basic idea was to decide whether the internal part of a certain SubSystem should be represented in the imported EMF model or not. This feature is usually based a specific _block parameter_ of the SubSystems.
 
 * **Additional Matlab Path**: folder paths given here are added to Matlab path prior to model import. This setting allows the user to ensure that everything is available for Simulink to properly load the models and access their dependencies.
  
-* **Startup Script names**: the scripts set here are run prior to model import.
+* **Startup Script names**: the scripts set here are executed prior to model import.
 
-To import a model, open the context menu of the _.mdl_ or _.slx_ file in the package explorer within Eclipse (right click on the file).
+To import a model, open the context menu on a _.mdl_ or _.slx_ file in the package explorer within Eclipse (right click on the file).
 
 ![Model Import Menu](screenshots/import.png)
 
@@ -53,11 +53,11 @@ If no default path is set in preferences a popup window will appear automaticall
 After the model is imported, a manual refresh might be needed on the destination folder to see the EMF model in the Eclipse package explorer.
 
 ### Model export
-The EMF representation stores all information to build up the Simulink model using only command line model manipulation commands. This process is more simple compared to importing, thus there are only basic parameters for export preferences.
+The EMF representation stores all information to build up the Simulink model using only command line model manipulation commands. This process is more simple compared to importing, thus there are only basic parameters for configuring this feature on the export preferences page.
 
 ![Model Export Preference Page](screenshots/export_pref.png)
 
- * **Default result model location**: This field allows the user to select default destination path for the exported models. 
+ * **Default result model location**: This field allows the user to select a default destination path for the exported models. 
  * **Additional Matlab Path**: folder paths given here are added to Matlab path prior to model export.
  * **Startup Script names**: the scripts set here are run prior to model export.
 
@@ -65,7 +65,7 @@ To start an export, open the context menu for a _.simulink_ file in the package 
 
 ![Model Export Menu](screenshots/export.png)
 
-If no default export path was set previously in preferences, a popup window will appear and the path can be selected.
+If no default export path was set previously on the preferences page, a popup window will appear and the path can be selected.
 
 ![Model Export Popup](screenshots/export_popup.png)
 
@@ -73,21 +73,21 @@ Please note that no model with the same name as the exported model should be ava
 
 
 ## Accessing Simulink models
-A possible way to work with Simulink is to parse the persisted model files. To mention a major problem with this approach is the format of the saved models might change over time (in 2012 the _.slx_ format appeared and became default instead of the _.mdl_), causing tools based on old Simulink files not to work seamlessly. For this reason Massif uses the Java interface of a running Matlab and discovers the model using Simulink model specific Matlab commands. This way it is independent from the format of the files in which models are stored. On the other hand it requires at least one running Matlab instance. Currently there are two Matlab Connectors supported, these are discussed below. 
+A possible way to work with Simulink is to parse the persisted model files. As a well known major problem with this approach is that the format of the serialized models might change over time (e.g., in 2012 suddenly the _.slx_ format became default instead of the _.mdl_), causing extensive additional work to adapt to these changes for tools based on parsing serialized Matlab file formats. For this reason Massif uses the Java interface of a running Matlab and discovers the model using Simulink model specific Matlab commands. This way it is independent from the format of the files in which models are stored. However, it requires at least one running Matlab instance to work. Currently the following two Matlab Connectors are supported: 
 
 ### MatlabControl
-One option is to use the open source MatlabControl (https://code.google.com/p/matlabcontrol/) Java API for Matlab. This is integrated to Massif, the user can select this in Eclipse under _Window/PreferencesSimulink preferences_.
+One option is to use the open source MatlabControl (https://code.google.com/p/matlabcontrol/) Java API for communicating with Matlab. This is integrated to Massif, the user can select this in Eclipse under the _Window/PreferencesSimulink preferences_ page.
 
 ![MatlabControl](screenshots/matlabcontrol_pref.png)
 
-This connector handles Matlab sessions itself. Currently it operates the following way: opens a new Matlab instance, executes commands, and after its job finished closes Matlab. Connection or reconnection to a running Matlab session is not possible yet.
+This connector handles Matlab sessions itself. Currently it operates the following way: opens a new Matlab instance, executes the required commands, and after its job is finished closes Matlab. Connection or reconnection to a running Matlab session is not supported with this connector.
 
 ### Command Evaluation Server (MatlabServer)
-Another option is to use an RMI client-server based solution to execute Matlab commands programmatically. This option can be selected under the preference setting shown in the figure below.
+Another option is to use an RMI client-server based solution to execute Matlab commands programmatically. This option can be selected under the preference page shown in the figure below.
 
 ![MatlabServer](screenshots/matlabserver_pref.png)
 
-This allows connection to an already opened Matlab. In order to do so, a _MatlabServer_ has to be started from within Matlab. After you downloaded the zip containing the MatlabServer, extract it to a folder on your computer, then make that folder as your current folder in Matlab. Create a java properties file named _matlabserverconfig.properties_ with the _serveraddress_ and _serverport_ parameters. For example, set `serveraddress = 127.0.0.1` and `serverport = 1098`. Run the _setup_remote_ script. On the screen it will print the registered service name, which has to be entered on the preference page in Eclipse. If everything works well, you should get an output similar to the followings:
+This allows connection to an already running Matlab session. In order to do so, a _MatlabServer_ has to be started from within Matlab. After you downloaded the zip containing the MatlabServer, extract it to a folder on your computer, then make that folder as your current folder in Matlab. Create a Java properties file named _matlabserverconfig.properties_ with the _serveraddress_ and _serverport_ parameters. For example, set `serveraddress = 127.0.0.1` and `serverport = 1098`. Run the _setup_remote_ script. On the screen it will print the registered service name, which has to be entered on the preference page in Eclipse. If everything works well, you should get an output similar to the following:
 
 ```
 >> setup_remote
