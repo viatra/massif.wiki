@@ -27,20 +27,20 @@ How this traversal is configured is defined in the model import preferences in _
 
 The available options are the followings:
 * **Traverse mode**: In Simulink there are some modeling possibilities, which make the import process complex, and can lead to unexpectedly long import times, so that these cases require extra attention. One of these is the handling of blocks called _model reference blocks_. These can be used to embed an individual Simulink model to another model as though it was a single SubSystem. The first three options provide different import techniques for such special model elements:
- * The _Shallow_ mode means that when a model reference block is found, a model reference block is placed in the created EMF model, but the referenced model is not processed.
+  * The _Shallow_ mode means that when a model reference block is found, a model reference block is placed in the created EMF model, but the referenced model is not processed.
   * The _Deep_ mode means that for each model reference block a new EMF model is created for the referenced model. Those models are saved under the same directory using the name of the referenced Simulink model.
   * The _Flattening_ mode imports model reference blocks as though they were subsystems. This means, that the model reference is imported as a subsystem block, and the referenced model components are placed (copied) into the SubSystem.
 
  In case of very large models we provide a fourth option that can significantly reduce the import time. This mode provides the following:
   * _Referencing import_: during import all libraries are imported only once (the first they are traversed) and whenever there is a block that has a library reference to an already imported library only a referencing subsytem is created pointing to the library. 
 
-**Default result model location**: This field allows the user to select default destination path for the imported models. 
+* **Default result model location**: This field allows the user to select default destination path for the imported models. 
 
-**Import filters to use by default**: For further import customization there is a filtering mechanism provided for Massif in addition to the previously introduced import modes. The basic idea was to decide whether the containments of certain SubSystem should be represented in the imported EMF model based on the _block parameters_ of SubSystems.
+* **Import filters to use by default**: For further import customization there is a filtering mechanism provided for Massif in addition to the previously introduced import modes. The basic idea was to decide whether the containments of certain SubSystem should be represented in the imported EMF model based on the _block parameters_ of SubSystems.
 
-**Additional Matlab Path**: folder paths given here are added to Matlab path prior to model import. This setting allows the user to ensure that everything is available for Simulink to properly load the models and access their dependencies.
+* **Additional Matlab Path**: folder paths given here are added to Matlab path prior to model import. This setting allows the user to ensure that everything is available for Simulink to properly load the models and access their dependencies.
  
-**Startup Script names**: the scripts set here are run prior to model import.
+* **Startup Script names**: the scripts set here are run prior to model import.
 
 To import a model, open the context menu of the _.mdl_ or _.slx_ file in the package explorer within Eclipse (right click on the file).
 
