@@ -7,22 +7,25 @@ Massif is Matlab Simulink Integration Framework for Eclipse. Its purpose is to c
 
 As it is mostly apparent from its full name (Matlab Simulink Integration Framework for Eclipse), Massif is an Eclipse-based tool. For installing just follow these steps:
 
-1. Download a Eclipse Modeling Tools. It is currently under the link http://www.eclipse.org/downloads/packages/eclipse-modeling-tools/lunasr1
+1. Download an Eclipse Modeling Tools. It is currently under the link http://www.eclipse.org/downloads/packages/eclipse-modeling-tools/lunasr1
 
 2. Install Massif components from the update site https://build.inf.mit.bme.hu/jenkins/job/Massif/lastSuccessfulBuild/artifact/releng/hu.bme.mit.massif.site/target/repository/
 
-To use the tool a licensed Matlab has to be installed. It is recommended to have R2012a or later. In addition, based on the selected communication mean with the Matlab instance a special component named _MatlabServer_ are needed to be downloaded for the RMI based Matlab Evaluation Server  https://build.inf.mit.bme.hu/jenkins/job/Massif/lastSuccessfulBuild/artifact/releng/massif.commandevaluation.server-package/ (details on its integration is discussed later on).
+Please note that as Massif is using the command line interface of Matlab it is required to have it installed on your computer and it has to be at least version R2012a.
+
+Massif supports two different ways to communicate with Matlab one is based on the open source Matlab Control package while the other one is based running server within the running Matlab instance itself. To support the second version this additional server component (called _MatlabServer_) is needed to be downloaded from https://build.inf.mit.bme.hu/jenkins/job/Massif/lastSuccessfulBuild/artifact/releng/massif.commandevaluation.server-package/ (details on how to set it up is discussed later)
 
 ## Model importing and exporting
-In terms of Massif we speak about _model import_, when a Simulink model is converted to an EMF model. In case of a reverse process we speak about _model export_. The following subsections highlight the importing and exporting capabilities of Massif.
+In terms of Massif we speak about _model import_, when a Simulink model is converted into an EMF representation. In case of a reverse process we speak about _model export_. The following subsections highlight the importing and exporting capabilities of Massif.
 
 ### Model import
-In Massif there is a predefined EMF metamodel for Simulink models. This makes it possible to represent Simulink models by an equivalent EMF model. The _importer module_ traverses the original models and programmatically collects the information about the model creates the corresponding representation as an instance model of the defined EMF metamodel.
 
-To access model import preferences go to _Window/Preferences/Simulink Preferences/Model Import Preferences_. 
+In Massif we defined a specific EMF metamodel for describing the Simulink modeling capabilities. This Ecore representation makes it possible to represent Simulink systems/libraries directly with all their attributes and structural components in EMF. The _importer module_ traverses the original system/library and programmatically collects all relevant information and creates the corresponding representation as an instance model of the defined EMF metamodel.
+
+To access the model import preferences go to _Window/Preferences/Simulink Preferences/Model Import Preferences_. 
 ![Model Import Preference Page](screenshots/import_pref.png)
 
-The available options are the followings:
+Within the preferences pages youThe available options are the followings:
 * **Traverse mode**: In Simulink there are some modeling possibilities, which make the import process complex, and can lead to unexpectedly long import times, so that these cases require extra attention. One of these is the handling of blocks called _model reference blocks_. These can be used to embed an individual Simulink model to another model as though it was a single SubSystem. The first three options provide different import techniques for such model elements:
  * The _Shallow_ mode means that when a model reference block is found, a model reference block is placed in the created EMF model, but the referenced model is not processed.
   * The _Deep_ mode means that for each model reference block a new EMF model is created for the referenced model. Those models are saved under the same directory using the name of the referenced Simulink model.
