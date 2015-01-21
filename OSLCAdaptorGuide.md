@@ -27,3 +27,8 @@ The first step is to deploy the OSLC adaptor on a server of your choice. In this
 3.  Start the tomcat server using the `startup.bat` or `startup.sh` (depending on OS). As the server starts, the OSLC adaptor will start logging events depending on the log level specified in the config. The log file will be located right next to the configuration file in the `.massif` folder.
 
 With this the OSLC adaptor should be up and running. To test if the server is indeed running, you can use any web browser to navigate to `http://localhost:8080/<NameOfTheWarFile>/services/catalog` and the service provider catalog should show up. If you have any Simulink models currently open in the MATLAB server the adaptor is connecting to, it should show up in the catalog, you can click on it and explore its contents.
+
+
+## Client Application for the OSCL Adaptor
+
+How to connect using the OSLC API for the Adaptor is discussed here [[OSLCClientExampleDocumentation]]
