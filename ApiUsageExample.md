@@ -53,4 +53,16 @@ importer.saveEMFModel(/*Name of the imported model*/);
 
 ## Exporter API example
 
-### Configuration parameters
+The exporter - compared to the importer - has much less to configure. Its usage is demonstrated below: 
+```java
+Exporter exporter = new Exporter();
+SimulinkModel loadedModel = exporter.loadSimulinkModel(/*Model path with name as string comes here*/);
+exporter.export(loadedModel, commandFactory);		
+```
+It simpli loads the EMF representation from the specified location, then exports it using a specified command factory.
+
+To save the model in Matlab, an explicit save has to be done:
+```java
+exporter.saveSimulinkModel(loadedModel.getSimulinkRef().getFQN());
+```
+Please note, that the save path and save name is already set in the EMF representation, so it can be obtained by the `loadedModel.getSimulinkRef().getFQN()` call.
