@@ -29,9 +29,27 @@ MatlabCommandFactory factory = new MatlabCommandFactory(commandEvaluator);
 
 ## Importer API example
 
-### Importer configuration parameters 
+The creation of the importer is shown below:
+```java
+ModelObject model = new ModelObject(modelName, commandEvaluator);
+model.setLoadPath(modelPath);
 
+Importer importer = new Importer(model);
+```
+First a ModelObject is created that represents a model in Simulink. It is parameterized with the model name string and an assigned command evaluator, that is used throughout the import process of the model.
 
+```java
+model.registerApplicableFilters("famfilter");
+importer.traverseAndCreateEMFModel(ImportMode.FLATTENING);
+```
+The before the import filters can be registered to the ModelObject. They can be used to exclude some blocks from being exported. In the example, "famfilter" refers to a filter that skips importing the subblocks of subsysems with Tag value of "FAM Leaf".
+
+The import process is then initiated with the `traverseAndCreateEMFModel` method of the importer.
+
+The model is not persisted until an explicit save was done like in the following:
+```java
+importer.saveEMFModel(/*Name of the imported model*/);
+```
 
 ## Exporter API example
 
