@@ -1,0 +1,1 @@
+An [example here](https://github.com/FTSRG/massif/tree/master/examples/hu.bme.mit.massif.examples.filter) is provided to demonstrate the definition and usage of a custom import filter.
