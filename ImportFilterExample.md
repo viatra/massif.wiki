@@ -6,10 +6,9 @@ An [example here](https://github.com/FTSRG/massif/tree/master/examples/hu.bme.mi
 
 As it is briefly described [here](https://github.com/FTSRG/massif/wiki/ApiUsageExample#importer-api-example), import filters can be used to drive the import process by selecting which SubSystem blocks should be imported as the a leaf of the hierarchy tree. Using filters the internal blocks of the filtered SubSystems will not be present in the imported EMF model. This approach is useful when certain blocks - based on their parameter values and properties - are not important from a certain aspect. 
 
-With filters for the appropriate blocks one can also reduce import time dramatically. For an import job arbitrary number of filters can be registered.
+For an import job arbitrary number of filters can be registered.
 
-
-In the following the creation of an import filter is introduced using the uploaded example source code.
+In the following we discuss the definition/usage of an import filter using the uploaded example source code.
 
 ##1. Create an Eclipse plug-in project
 
