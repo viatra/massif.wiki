@@ -31,4 +31,4 @@ Additionally, there are 3 methods in the `ISimulinkImportFilter` interface to be
 
 ##4. Use the filter
 
-When the filter is successfully created and the plug-in is loaded and started within Eclipse, the filter appears in the preference page as well, under Window/Preferences/Simulink Preferences/Model Import Preferences.
+When the filter is successfully created and the plug-in is loaded and started within Eclipse, the filter appears in the preference page as well, under Window/Preferences/Simulink Preferences/Model Import Preferences. Then, like the inbuilt filters, it can be selected using a checkbox. The filter is also registered to the import popup window.
