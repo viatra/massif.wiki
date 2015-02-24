@@ -9,7 +9,9 @@ As it is mostly apparent from its full name (Matlab Simulink Integration Framewo
 
 1. Download an Eclipse Modeling Tools. It is currently under the link http://www.eclipse.org/downloads/packages/eclipse-modeling-tools/lunasr1
 
-2. Install Massif components from the update site https://build.inf.mit.bme.hu/jenkins/job/Massif/lastSuccessfulBuild/artifact/releng/hu.bme.mit.massif.site/target/repository/
+2. Install EMF-IncQuery 0.8.1 from the update site: http://download.eclipse.org/incquery/updates/release.
+
+3. Install Massif components from the update site https://build.inf.mit.bme.hu/jenkins/job/Massif/lastSuccessfulBuild/artifact/releng/hu.bme.mit.massif.site/target/repository/
 
 Please note that as Massif is using the command line interface of Matlab it is required to have it installed on your computer and it has to be at least version R2012a.
 
