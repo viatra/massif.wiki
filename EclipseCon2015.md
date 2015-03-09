@@ -13,7 +13,7 @@ It is recommended to copy these models' model files (.slx) and rename the copies
 
 ## Demo1: Import-export-simulation
 The first part of this demonstration shows a basic import-export scenario. The model used for this purpose is _sldemo_applyVarStruct_.
- * Create a new general, empty project in Eclipse with Massif installed, and copy the original model file with a new name to the root (e.g. _sldemo_applyVarStruct_demo.slx_).
+ 1. Create a new general, empty project in Eclipse with Massif installed, and copy the original model file with a new name to the root (e.g. _sldemo_applyVarStruct_demo.slx_).
  * Import the model using Massif with the default options This will create a model named _sldemo_applyVarStruct_demo.simulink_, that is already an EMF model.
  * To see the result model of the import, it can be viewed by the default generated EMF model editor (called Simulink editor) within Eclipse.
  * Before export, delete the model file _sldemo_applyVarStruct_demo.slx_ from the root of the project and make sure that the model name is not known by Matlab:
@@ -23,6 +23,20 @@ The first part of this demonstration shows a basic import-export scenario. The m
  * Now export the .simulink model. Open it in Matlab (type `sldemo_applyVarStruct_demo`), and the model is ready for simulation.
 
 The second part shows elementary model manipulation techniques for Simulink models via their EMF representation.
- * Open the .simulink model with the editor in Eclipse. In the next step a new 'gain' block will be added to the root of the model
- * On the root model element labeled _Simulink Model sldemo_applyVarStruct_demo_ right click > new child > Block
- * It must be added an identifier reference and a library link reference. Copy those type of elements from the block called 
+ 1. Open the .simulink model with the editor in Eclipse. In the next step a new 'gain' block will be added to the root of the model.
+ * On the root model element labeled _Simulink Model sldemo_applyVarStruct_demo_ right click > new child > Block.
+ * It must be added an identifier reference and a library link reference. Copy those type of elements from the block labeled 'Block Gain' (this is also in the root of the model).
+ * For the copied identifier reference set the value of the Name property to 'newGain', then save the modified EMF model.
+ * Export the model again. Note that export takes much less time and the new gain block is added to the model.
+ * Delete some of the direct children of the root model object in the EMF model. Save it again.
+ * Export the model. Note that the deletion of blocks is also propagated to the already existing model in Simulink.
+
+## Demo2: The shallow, deep, flattening import modes
+This demo shows that how are the shallow, deep and flattening import modes differ. They are handling model references differently, as described in [Model import](sldemo_mdlref_basic_demo).
+The model used is called _sldemo_mdlref_basic_.
+
+ 1. Create a new general, empty project within Eclipse with Massif installed.
+ * Copy the model sldemo_mdlref_basic.slx to the root of the project and rename it (e.g. sldemo_mdlref_basic_demo.slx)
+ * Go to Window > Preferences > Simulink Preferences > Model Import preferences, then select the desired import mode.
+
+This model import process can be repeated to see the differences between the three discussed import modes. In EMF the difference is seen for the model elements named 'CounterA', 'CounterB' and 'CounterC'. When using shallow import, no internal blocks are present in EMF. For deep import, the referenced models are also imported as individual models and will be placed in a separate directory within the created Eclipse project. For flattening, the model references are imported as though they were ordinary subsystems.
