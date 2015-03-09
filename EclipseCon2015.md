@@ -36,7 +36,17 @@ This demo shows that how are the shallow, deep and flattening import modes diffe
 The model used is called _sldemo_mdlref_basic_.
 
  1. Create a new general, empty project within Eclipse with Massif installed.
- * Copy the model sldemo_mdlref_basic.slx to the root of the project and rename it (e.g. sldemo_mdlref_basic_demo.slx)
+ * Copy the model _sldemo_mdlref_basic.slx_ to the root of the project and rename it (e.g. _sldemo_mdlref_basic_demo.slx_)
  * Go to Window > Preferences > Simulink Preferences > Model Import preferences, then select the desired import mode.
 
 This model import process can be repeated to see the differences between the three discussed import modes. In EMF the difference is seen for the model elements named 'CounterA', 'CounterB' and 'CounterC'. When using shallow import, no internal blocks are present in EMF. For deep import, the referenced models are also imported as individual models and will be placed in a separate directory within the created Eclipse project. For flattening, the model references are imported as though they were ordinary subsystems.
+
+## Demo3: Referencing import mode
+The third demonstration introduces the capabilities of the fourth, referencing import mode via the _sldemo_hydcyl_ example model.
+
+ 1. Create a new general, empty project in Eclipse with Massif installed
+ * Copy the model _sldemo_hydcyl.slx_ to the root of the project and rename it (e.g. _sldemo_hydcyl_demo.slx_)
+ * Set the import mode in Preferences to Referencing (for brief instructions see previous demo steps)
+ * Import the model.
+
+It is to be noted that all subsystems with active links are referencing a library. So that when the importer encounters a linked block, it imports the referenced library and skips the traversal of the block itself. This import mode is mostl useful when complex models are imported that rely on a few libraries.
