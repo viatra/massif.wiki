@@ -1,4 +1,4 @@
-# Massif demo
+# Massif demo @EclipseCon 2015
 This page documents the steps needed to reproduce the demo shown at the EclipseCon 2015.
 
 ## Setup
