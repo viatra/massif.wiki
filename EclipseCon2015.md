@@ -19,9 +19,10 @@ The first part of this demonstration shows a basic import-export scenario. The m
  * Before export, delete the model file _sldemo_applyVarStruct_demo.slx_ from the root of the project and make sure that the model name is not known by Matlab:
    * `which -all sldemo_applyVarStruct_demo`
 
- This command should yield `'sldemo_applyVarStruct_demo' not found.`
+ This command should yield `'sldemo_applyVarStruct_demo' not found.`. If it still exists, open it, then close it, and also make sure that the file is deleted.
  * Now export the .simulink model. Open it in Matlab (type `sldemo_applyVarStruct_demo`), and the model is ready for simulation.
 
 The second part shows elementary model manipulation techniques for Simulink models via their EMF representation.
  * Open the .simulink model with the editor in Eclipse. In the next step a new 'gain' block will be added to the root of the model
  * On the root model element labeled _Simulink Model sldemo_applyVarStruct_demo_ right click > new child > Block
+ * It must be added an identifier reference and a library link reference. Copy those type of elements from the block called 
