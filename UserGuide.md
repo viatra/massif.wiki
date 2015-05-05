@@ -1,5 +1,3 @@
-# User Guide
-
 ## Introduction
 Massif is Matlab Simulink Integration Framework for Eclipse. Its purpose is to convert Simulink models to Eclipse-EMF models, and vice versa. This guide introduces the main features of the software for end-users. It also contains illustrative screenshots in order to ease the learning process and to show configuration settings. 
 
@@ -89,7 +87,9 @@ Another option is to use an RMI client-server based solution to execute Matlab c
 
 ![MatlabServer](screenshots/matlabserver_pref.png)
 
-This allows connection to an already running Matlab session. In order to do so, a _MatlabServer_ has to be started from within Matlab. After you downloaded the zip containing the MatlabServer, extract it to a folder on your computer, then make that folder as your current folder in Matlab. Create a Java properties file named _matlabserverconfig.properties_ with the _serveraddress_ and _serverport_ parameters. For example, set `serveraddress = 127.0.0.1` and `serverport = 1098`. Run the _setup_remote_ script. On the screen it will print the registered service name, which has to be entered on the preference page in Eclipse. If everything works well, you should get an output similar to the following:
+This allows connection to an already running Matlab session. In order to do so, a _MatlabServer_ has to be started from within Matlab. After you downloaded the zip containing the MatlabServer, extract it to a folder on your computer, then make that folder as your current folder in Matlab.
+
+Edit the Java properties file named _matlabserverconfig.properties_ with the _serveraddress_ and _serverport_ parameters. For example, set `serveraddress = 127.0.0.1` and `serverport = 1098`. Run the _setup_remote_ script. On the screen it will print the registered service name, which has to be entered on the preference page in Eclipse. If everything works well, you should get an output similar to the following:
 
 ```
 >> setup_remote
@@ -108,3 +108,7 @@ Matlab RMI Server Started!
 ```
 
 After this setup, the importer is ready to use.
+
+#### Enable debug mode
+
+Open the `matlabserverconfig.properties` file (next to the setup-remote script) and uncomment the `debug = true` line. If this property is set, the Matlab console will print each executed command and you may be able to solve some issues that are hard to debug on the client side.
