@@ -5,9 +5,11 @@ Massif is Matlab Simulink Integration Framework for Eclipse. Its purpose is to c
 
 As it is mostly apparent from its full name (Matlab Simulink Integration Framework for Eclipse), Massif is an Eclipse-based tool. For installing just follow these steps:
 
-1. Download an Eclipse Modeling Tools. It is currently under the link http://www.eclipse.org/downloads/packages/eclipse-modeling-tools/lunasr1
+1. Download an Eclipse product from http://www.eclipse.org/downloads/ or use the [Eclipse installer](https://www.eclipse.org/downloads/installer.php)
 
-2. Install EMF-IncQuery 0.8.1 from the update site: http://download.eclipse.org/incquery/updates/release.
+2. Install EMF-IncQuery from the update site: http://download.eclipse.org/incquery/updates/release.
+ * Current master works with the latest release of EMF-IncQuery
+ * Check the release notes for Massif to see which version is needed
 
 3. Install Massif components from the update site https://build.inf.mit.bme.hu/jenkins/job/Massif/lastSuccessfulBuild/artifact/releng/hu.bme.mit.massif.site/target/repository/
 
