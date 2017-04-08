@@ -15,7 +15,7 @@ As it is mostly apparent from its full name (Matlab Simulink Integration Framewo
 
 Please note that as Massif is using the command line interface of Matlab it is required to have it installed on your computer and it has to be at least version R2012a.
 
-Massif supports two different ways to communicate with Matlab one is based on the open source Matlab Control package while the other one is based running server within the running Matlab instance itself. To support the second version this additional server component (called _MatlabServer_) is needed to be downloaded from https://build.inf.mit.bme.hu/jenkins/job/Massif/lastSuccessfulBuild/artifact/releng/massif.commandevaluation.server-package/ (details on how to set it up is discussed later)
+Massif supports two different ways to communicate with Matlab one is based on the open source Matlab Control package while the other one is based running server within the running Matlab instance itself. To support the second version this additional server component (called _MatlabServer_) is needed to be downloaded from https://build.inf.mit.bme.hu/jenkins/job/Massif/lastSuccessfulBuild/artifact/releng/massif.commandevaluation.server-package/ (details on how to set it up is discussed later).
 
 ## Model importing and exporting
 In terms of Massif we speak about _model import_, when a Simulink model is converted into an EMF representation. In case of a reverse process we speak about _model export_. The following subsections highlight the importing and exporting capabilities of Massif.
@@ -109,7 +109,7 @@ serviceName = MatlabModelProviderr2012a480
 Matlab RMI Server Started!
 ```
 
-After this setup, the importer is ready to use.
+After this setup, the importer is ready to use. Please note, that the _Command Evaluation Server_-based approach is currently only available for Windows.
 
 #### Enable debug mode
 
