@@ -7,8 +7,8 @@ As it is mostly apparent from its full name (Matlab Simulink Integration Framewo
 
 1. Download an Eclipse product from http://www.eclipse.org/downloads/ or use the [Eclipse installer](https://www.eclipse.org/downloads/installer.php)
 
-2. Install EMF-IncQuery from the update site: http://download.eclipse.org/incquery/updates/release.
- * Current master works with the latest release of EMF-IncQuery
+2. Install VIATRA from the update site: http://download.eclipse.org/viatra/updates/release/.
+ * Current master works with the latest release of VIATRA (1.5)
  * Check the release notes for Massif to see which version is needed
 
 3. Install Massif components from the update site https://build.inf.mit.bme.hu/jenkins/job/Massif/lastSuccessfulBuild/artifact/releng/hu.bme.mit.massif.site/target/repository/
