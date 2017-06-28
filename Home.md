@@ -1,5 +1,5 @@
 Welcome to the Massif wiki! 
-If your are new to the project start with the [readme.md](https://github.com/FTSRG/massif)  
+If your are new to the project start with the [readme.md](https://github.com/viatra/massif)  
 
 ## For users
 
