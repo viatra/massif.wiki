@@ -1,10 +1,10 @@
-#Example code
+# Example code
 
-An [example here](https://github.com/FTSRG/massif/tree/master/examples/hu.bme.mit.massif.examples.filter) is provided to demonstrate the definition and usage of a custom import filter.
+An [example here](https://github.com/viatra/massif/tree/master/examples/hu.bme.mit.massif.examples.filter) is provided to demonstrate the definition and usage of a custom import filter.
 
 #Documentation for the example
 
-As it is briefly described [here](https://github.com/FTSRG/massif/wiki/ApiUsageExample#importer-api-example), import filters can be used to drive the import process by selecting which SubSystem blocks should be imported as the a leaf of the hierarchy tree. Using filters the internal blocks of the filtered SubSystems will not be present in the imported EMF model. This approach is useful when certain blocks - based on their parameter values and properties - are not important from a certain aspect. 
+As it is briefly described [here](https://github.com/viatra/massif/wiki/ApiUsageExample#importer-api-example), import filters can be used to drive the import process by selecting which SubSystem blocks should be imported as the a leaf of the hierarchy tree. Using filters the internal blocks of the filtered SubSystems will not be present in the imported EMF model. This approach is useful when certain blocks - based on their parameter values and properties - are not important from a certain aspect. 
 
 For an import job arbitrary number of filters can be registered.
 
