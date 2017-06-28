@@ -4,11 +4,11 @@ We recommend using [Oomph](https://www.eclipse.org/oomph) for deploying a new Ma
 
 ## First time setup
 
-1. Download the [Oomph installer](https://wiki.eclipse.org/Eclipse_Oomph_Installer) for your operating system.
+1. Download the [Eclipse Installer](https://wiki.eclipse.org/Eclipse_Installer) for your operating system.
   * Unzip the installer into an empty folder and run oomph.exe
   * Answer the questionnaire with your preferred settings
   * Select the Eclipse Modeling SDK from the list of products (Standard and DSL developer also works) and click next
-  * On the projects page, select Github.com, click on the green plus (Add a project) and enter: `https://raw.githubusercontent.com/FTSRG/massif/master/setup/hu.bme.mit.massif.setup/Massif.setup`
+  * On the projects page, select Github.com, click on the green plus (Add a project) and enter: `https://raw.githubusercontent.com/viatra/massif/master/setup/hu.bme.mit.massif.setup/Massif.setup`
   * Double click on Massif under `Github.com/<User>`, you will see the master stream selected in the bottom table, click Next.
   * On the next page, fill out the variables. The following are recommended:
     * Install in a specified absolute folder location that you can browse (e.g. /home/awesome-tools/massif/ide)
