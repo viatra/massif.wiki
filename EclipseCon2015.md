@@ -2,7 +2,7 @@
 This page documents the steps needed to reproduce the demo shown at the EclipseCon 2015.
 
 ## Setup
-To get started, set up your environment as described in the [Installation section of the User guide](https://github.com/FTSRG/massif/wiki/UserGuide#installation). To build up a connection with you running Matlab instance, see [Accessing Simulink models github wiki page](https://github.com/FTSRG/massif/wiki/UserGuide#accessing-simulink-models).
+To get started, set up your environment as described in the [[Installation section of the User guide|UserGuide#installation]]. To build up a connection with you running Matlab instance, see [[Accessing Simulink models github wiki page|UserGuide#accessing-simulink-models]].
 
 Additionally, the demo uses the following built in Matlab Simulink example models:
  * _sldemo_applyVarStruct_
