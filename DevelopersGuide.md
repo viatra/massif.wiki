@@ -5,26 +5,26 @@ We recommend using [Oomph](https://www.eclipse.org/oomph) for deploying a new Ma
 ## First time setup
 
 1. Download the [Eclipse Installer](https://wiki.eclipse.org/Eclipse_Installer) for your operating system.
-  * Unzip the installer into an empty folder and run oomph.exe
-  * Answer the questionnaire with your preferred settings
-  * Select the Eclipse Modeling SDK from the list of products (Standard and DSL developer also works) and click next
-  * On the projects page, select Github.com, click on the green plus (Add a project) and enter: `https://raw.githubusercontent.com/viatra/massif/master/setup/hu.bme.mit.massif.setup/Massif.setup`
-  * Double click on Massif under `Github.com/<User>`, you will see the master stream selected in the bottom table, click Next.
-  * On the next page, fill out the variables. The following are recommended:
-    * Install in a specified absolute folder location that you can browse (e.g. /home/awesome-tools/massif/ide)
-    * Located in a folder named 'ws' within the installation folder
-    * Located in a folder named 'git/<repo>' within the installation folder
-    * HTTP read-only (unless you have commit rights to the repo)
-    * Your GitHub user ID, password and Git User name are needed for accessing the issue list and proper copyright templates. Don't worry, passwords are not stored in plain text and are not visible to others.
-    * The main source is Java 6 compatible, but the OSLC adapter uses Java 8, so it's best if you have both versions available. However, you may select `JRE 1.8 Location` for Java 6 if you want.
-  * Click next, you can see the tasks that will be executed
-  * Click next and wait for the downloads and preparations to finish.
+   * Unzip the installer into an empty folder and run oomph.exe
+   * Answer the questionnaire with your preferred settings
+   * Select the Eclipse Modeling SDK from the list of products (Standard and DSL developer also works) and click next
+   * On the projects page, select Github.com, click on the green plus (Add a project) and enter: `https://raw.githubusercontent.com/viatra/massif/master/setup/hu.bme.mit.massif.setup/Massif.setup`
+   * Double click on Massif under `Github.com/<User>`, you will see the master stream selected in the bottom table, click Next.
+   * On the next page, fill out the variables. The following are recommended:
+      * Install in a specified absolute folder location that you can browse (e.g. /home/awesome-tools/massif/ide)
+      * Located in a folder named 'ws' within the installation folder
+      * Located in a folder named 'git/<repo>' within the installation folder
+      * HTTP read-only (unless you have commit rights to the repo)
+      * Your GitHub user ID, password and Git User name are needed for accessing the issue list and proper copyright templates. Don't worry, passwords are not stored in plain text and are not visible to others.
+      * The main source is Java 7 compatible, but the OSLC adapter uses Java 8, so it's best if you have both versions available. However, you may select `JRE 1.8 Location` for Java 7 if you want.
+   * Click next, you can see the tasks that will be executed
+   * Click next and wait for the downloads and preparations to finish.
 2. Once your new and shiny Eclipse starts, Oomph will once again pop up a wizard for completing the startup tasks.
-  * Just click next and you will have your workspace prepared nice and easy.
-  * After it completes, click Finish.
+   * Just click next and you will have your workspace prepared nice and easy.
+   * After it completes, click Finish.
 3. Finally, if you want, do some additional optional steps:
-  * In the local menu of Package Explorer, set Top level elements to Working sets and click OK on the presented list.
-  * Open the following views (with Window/Show view):
-   * Mylyn: Task lists, Builds
-   * Git: Git repositories
-   * General: Properties
+   * In the local menu of Package Explorer, set Top level elements to Working sets and click OK on the presented list.
+   * Open the following views (with Window/Show view):
+     * Mylyn: Task lists, Builds
+     * Git: Git repositories
+     * General: Properties
