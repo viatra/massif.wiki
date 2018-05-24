@@ -10,6 +10,7 @@ We recommend using [Oomph](https://www.eclipse.org/oomph) for deploying a new Ma
    * Select the Eclipse Modeling SDK from the list of products (Standard and DSL developer also works) and click next
    * On the projects page, select Github.com, click on the green plus (Add a project) and enter: `https://raw.githubusercontent.com/viatra/massif/master/setup/hu.bme.mit.massif.setup/Massif.setup`
    * Double click on Massif under `Github.com/<User>`, you will see the master stream selected in the bottom table, click Next.
+      * Note that checking the checkbox will add the optional subprojects (`Mylyn and Sonar`) as well.
    * On the next page, fill out the variables. The following are recommended:
       * Install in a specified absolute folder location that you can browse (e.g. /home/awesome-tools/massif/ide)
       * Located in a folder named 'ws' within the installation folder
@@ -25,6 +26,6 @@ We recommend using [Oomph](https://www.eclipse.org/oomph) for deploying a new Ma
 3. Finally, if you want, do some additional optional steps:
    * In the local menu of Package Explorer, set Top level elements to Working sets and click OK on the presented list.
    * Open the following views (with Window/Show view):
-     * Mylyn: Task lists, Builds
+     * Mylyn: Task lists, Builds (if you added the `Mylyn and Sonar` subproject)
      * Git: Git repositories
      * General: Properties
