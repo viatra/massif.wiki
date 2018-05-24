@@ -4,6 +4,8 @@ We recommend using [Oomph](https://www.eclipse.org/oomph) for deploying a new Ma
 
 ## First time setup
 
+![Oomph Installer - Projects screen](../screenshots/oomph-installer.png)
+
 1. Download the [Eclipse Installer](https://wiki.eclipse.org/Eclipse_Installer) for your operating system.
    * Unzip the installer into an empty folder and run oomph.exe
    * Answer the questionnaire with your preferred settings
