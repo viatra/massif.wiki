@@ -83,6 +83,8 @@ One option is to use the open source MatlabControl (https://code.google.com/p/ma
 
 This connector handles Matlab sessions itself. Currently it operates the following way: opens a new Matlab instance, executes the required commands, and after its job is finished closes Matlab. Connection or reconnection to a running Matlab session is not supported with this connector.
 
+**Important**: If you use additional libraries in Simulink, you will have to make sure the [library_collector.m](https://github.com/viatra/massif/blob/master/plugins/hu.bme.mit.massif.simulink.api/scripts/library_collector.m) script is on the Matlab search path when you are running the import (see [issue #80](https://github.com/viatra/massif/issues/80#issuecomment-393805561) for details).
+
 ### Command Evaluation Server (MatlabServer)
 Another option is to use an RMI client-server based solution to execute Matlab commands programmatically. This option can be selected under the preference page shown in the figure below.
 
