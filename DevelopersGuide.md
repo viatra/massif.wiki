@@ -9,7 +9,8 @@ We recommend using [Oomph](https://www.eclipse.org/oomph) for deploying a new Ma
 1. Download the [Eclipse Installer](https://wiki.eclipse.org/Eclipse_Installer) for your operating system.
    * Unzip the installer into an empty folder and run oomph.exe
    * Answer the questionnaire with your preferred settings
-   * Select the Eclipse Modeling SDK from the list of products (Standard and DSL developer also works) and click next
+   * Select the Eclipse for Committers from the list of products and click next
+       * NOTE: VIATRA 2.0 has a conflicting dependency with Eclipse Parsley. For this reason, select a product that does not have Parsley added by default. Unfortunately, Eclipse Modeling SDK has parsley installed.
    * On the projects page, select Github.com, click on the green plus (Add a project) and enter: `https://raw.githubusercontent.com/viatra/massif/master/setup/hu.bme.mit.massif.setup/Massif.setup`
    * Double click on Massif under `Github.com/<User>`, you will see the master stream selected in the bottom table, click Next.
       * Note that checking the checkbox will add the optional subprojects (`Mylyn and Sonar`) as well.
