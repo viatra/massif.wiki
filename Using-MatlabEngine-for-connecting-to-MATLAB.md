@@ -1,4 +1,3 @@
-# MatlabEngine as the Connector for MATLAB
 Recent versions of MATLAB [come with an official Java API](https://www.mathworks.com/help/matlab/matlab-engine-api-for-java.html). Starting from Massif version 0.7.0, you can use this as the connector for MATLAB.
 
 To do so, you need to 
