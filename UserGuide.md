@@ -12,7 +12,7 @@ As it is mostly apparent from its full name (Matlab Simulink Integration Framewo
 
 3. Install Massif components from the update site, see links on  [ReadMe](https://github.com/viatra/massif#update-site)
 
-Please note that as Massif is using the command line interface of Matlab it is required to have it installed on your computer and it has to be at least version R2012a.
+Please note that as Massif is using the command line interface of Matlab it is required to have it installed on your computer and it has to be at least version R2012a. Additionally, the [Massif functions](https://github.com/viatra/massif/blob/master/plugins/hu.bme.mit.massif.simulink.api/scripts/massif_functions.m) need to be on the Matlab path.
 
 Massif supports three different ways to communicate with Matlab:
  * **MatlabEngine**: this is the official Java API provided for Matlab. Massif can connect to an already running Matlab instance if `matlab.engine.shareEngine` is issued.
