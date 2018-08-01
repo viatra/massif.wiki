@@ -14,7 +14,10 @@ As it is mostly apparent from its full name (Matlab Simulink Integration Framewo
 
 Please note that as Massif is using the command line interface of Matlab it is required to have it installed on your computer and it has to be at least version R2012a.
 
-Massif supports two different ways to communicate with Matlab one is based on the open source Matlab Control package while the other one is based running server within the running Matlab instance itself. To support the second version this additional server component (called _MatlabServer_) is needed to be downloaded from separate links provided for each version in [ReadMe](https://github.com/viatra/massif#update-site) (details on how to set it up is discussed later).
+Massif supports three different ways to communicate with Matlab:
+ * **MatlabEngine**: this is the official Java API provided for Matlab. Massif can connect to an already running Matlab instance if `matlab.engine.shareEngine` is issued.
+ * **MatlabControl**: this one is based on the open source MatlabControl package. Currently, each time a new MATLAB instance is started automatically for each import/export job.
+ * **Command Evaluation Server** (in CE Server): it runs within the running Matlab instance itself. To support this version, an additional server component (called _MatlabServer_) is needed to be downloaded from separate links provided for each version in [ReadMe](https://github.com/viatra/massif#update-site) (details on how to set it up is discussed later).
 
 ## Model importing and exporting
 In terms of Massif we speak about _model import_, when a Simulink model is converted into an EMF representation. In case of a reverse process we speak about _model export_. The following subsections highlight the importing and exporting capabilities of Massif.
