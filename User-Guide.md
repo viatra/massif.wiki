@@ -19,7 +19,7 @@ Massif supports three different ways to communicate with Matlab:
  * **MatlabControl**: this one is based on the open source MatlabControl package. Currently, each time a new MATLAB instance is started automatically for each import/export job.
  * **Command Evaluation Server** (in CE Server): it runs within the running Matlab instance itself. To support this version, an additional server component (called _MatlabServer_) is needed to be downloaded from separate links provided for each version in [ReadMe](https://github.com/viatra/massif#update-site) (details on how to set it up is discussed later).
 
-For more details on how to configure/start Matlab connectors, [see this wiki page](https://github.com/viatra/massif/wiki/Matlab-connectors).
+For more details on how to configure/start Matlab connectors, [see this wiki page](https://github.com/viatra/massif/wiki/Matlab-Connectors).
 
 ## Model importing and exporting
 In terms of Massif we speak about _model import_, when a Simulink model is converted into an EMF representation. In case of a reverse process we speak about _model export_. The following subsections highlight the importing and exporting capabilities of Massif.
