@@ -4,7 +4,7 @@
 Recent MATLAB versions provide a Java library called `MatlabEngine` (https://www.mathworks.com/help/matlab/matlab-engine-api-for-java.html[official documentation is here]). An important update is that Massif 0.7.0 now provides an `ICommandEvaluator` implementation that uses this library to communicate with MATLAB. In addition to that, this library is provided with MATLAB, and another very important advantage is that it provides an automatic bidirectional mapping between the most common MATLAB and Java datatypes. This greatly improved the performance of Massif, more on this in the *Performance evaluation* section.
 
 
-=== Metamodel updates
+== Metamodel updates
 The Massif metamodel has received two major updates:
 
  * The class `Property` was renamed to `Parameter` to be in line with the naming applied in Simulink, while its `type` attribute was changed to `EString` from `EEnumeration` to provide space for more generic descriptions.
@@ -17,11 +17,11 @@ Minor changes:
  * `State` port was added to the mode
  * Parameters can be flagged as `readOnly`
 
-=== Parameter import filters
+== Parameter import filters
 
 In addition to https://github.com/viatra/massif/wiki/ImportFilterExample[block filters], now it is possible to set up block parameter filters by using the same extension point ID (`hu.bme.mit.massif.simulink.api.import.filters`).
 
-== Performance evaluation
+= Performance evaluation
 An initial performance assessment of Massif was carried out by picking a relatively large example `sldemo_engine` model holding 176 Blocks, 186 Lines, and 345 Ports, then duplicating its elements. We regard the initial model as size 1, while the larges used during the evaluation was of size 32. Then, we compared Massif v0.6.0 (`CE Server` connector) and Massif v0.7.0 (`MatlabEngine` connector) execution times and resulting import model sizes. The following diagrams show the evaluation results.
 
 *Import times* 
