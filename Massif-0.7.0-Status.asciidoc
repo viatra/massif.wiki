@@ -17,11 +17,34 @@ Minor changes:
  * `State` port was added to the mode
  * Parameters can be flagged as `readOnly`
 
-== Performance evaluation
+=== Parameter import filters
 
+In addition to https://github.com/viatra/massif/wiki/ImportFilterExample[block filters], now it is possible to set up block parameter filters by using the same extension point ID (`hu.bme.mit.massif.simulink.api.import.filters`).
+
+== Performance evaluation
+An initial performance assessment of Massif was carried out by picking a relatively large example `sldemo_engine` model holding 176 Blocks, 186 Lines, and 345 Ports, then duplicating its elements. We regard the initial model as size 1, while the larges used during the evaluation was of size 32. Then, we compared Massif v0.6.0 (`CE Server` connector) and Massif v0.7.0 (`MatlabEngine` connector) execution times and resulting import model sizes. The following diagrams show the evaluation results.
+
+*Import times* 
+
+A great performance improvement is achieved in the importer by (1) using the `MatlabEngine` connector and (2) using batch queries to obtain block parameters. This gives an _approximate speedup of 3_ on the models used for performance evaluation.
+
+image::https://raw.githubusercontent.com/wiki/viatra/massif/screenshots/import-speed.png[Import times, width=600]
+
+*Import model size*
+
+The Simulink -> EMF model importer in _the 0.7.0 version may create 10x larger models_ thanks to its enhanced parameter import capability. However, it is important to note that the user may fine-tune which parameters to import using import filters. The results shown below were obtained with no parameter filter turned on.
+
+image::https://raw.githubusercontent.com/wiki/viatra/massif/screenshots/import-model-size.png[Import model sizes, width=600]
+
+*Export times*
+
+The export times were doubled in v0.7.0. This is greatly because of the increased `.simulink` EMF model sizes (10x).
+
+image::https://raw.githubusercontent.com/wiki/viatra/massif/screenshots/export-speed.png[Export times, width=600]
+
+https://raw.githubusercontent.com/wiki/viatra/massif/docs/massif-eval-2018-08-15.ods[Download the detailed performance evaluation data here.]
 
 = Issues and Limitations
-TODO
 
 1. Exporter should set port parameters during export (`.simulink` models now store those)
 1. Long-term improvements:
