@@ -1,0 +1,19 @@
+= Summary of changes (since 0.6.0)
+
+== MatlabEngine - a New MATLAB Adapter
+Recent MATLAB versions provide a Java library called `MatlabEngine` (https://www.mathworks.com/help/matlab/matlab-engine-api-for-java.html[official documentation is here]). An important update is that Massif 0.7.0 now provides an `ICommanEvaluator` implementation that uses this library to communicate with MATLAB. In addition to that this library is provided with MATLAB, another very important advantage is that it provides an automatic bidirectional mapping between the most common MATLAB and Java datatypes. This greatly improved the performance of Massif, more on this in the *Performance evaluation* section.
+
+== Metamodel Updates
+TODO
+
+= Performance Evaluation
+TODO
+
+= Issues and Limitations
+TODO
+
+1. Exporter should set port parameters during export (`.simulink` models now store those)
+1. Long-term improvements:
+
+ * Stateflow support
+ * Simscape support (https://github.com/viatra/massif/pull/139[a pull request for Massif 0.6.0 is here])
