@@ -1,14 +1,14 @@
 = Summary of changes (since 0.6.0)
 
 == MatlabEngine - a New MATLAB Adapter
-Recent MATLAB versions provide a Java library called `MatlabEngine` (https://www.mathworks.com/help/matlab/matlab-engine-api-for-java.html[official documentation is here]). An important update is that Massif 0.7.0 now provides an `ICommanEvaluator` implementation that uses this library to communicate with MATLAB. In addition to that this library is provided with MATLAB, another very important advantage is that it provides an automatic bidirectional mapping between the most common MATLAB and Java datatypes. This greatly improved the performance of Massif, more on this in the *Performance evaluation* section.
+Recent MATLAB versions provide a Java library called `MatlabEngine` (https://www.mathworks.com/help/matlab/matlab-engine-api-for-java.html[official documentation is here]). An important update is that Massif 0.7.0 now provides an `ICommandEvaluator` implementation that uses this library to communicate with MATLAB. In addition to that, this library is provided with MATLAB, and another very important advantage is that it provides an automatic bidirectional mapping between the most common MATLAB and Java datatypes. This greatly improved the performance of Massif, more on this in the *Performance evaluation* section.
 
 
 === Metamodel updates
-Massif metamodel has two major changes:
+The Massif metamodel has received two major updates:
 
- * The class `Property` was renamed to `Parameter` to be in line with the naming applied in Simulink, while its `type` attribute was changed to `EString` from `EEnumeration` to provide space for more generic descriptions
- * It supports adding parameters to ports
+ * The class `Property` was renamed to `Parameter` to be in line with the naming applied in Simulink, while its `type` attribute was changed to `EString` from `EEnumeration` to provide space for more generic descriptions.
+ * It now supports adding parameters to ports.
  * https://raw.githubusercontent.com/wiki/viatra/massif/screenshots/Simulink.png[See the updated screenshot here]
 
 Minor changes:
