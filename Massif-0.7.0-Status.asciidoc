@@ -46,8 +46,16 @@ https://raw.githubusercontent.com/wiki/viatra/massif/docs/massif-eval-2018-08-15
 
 = Issues and Limitations
 
-1. Exporter should set port parameters during export (`.simulink` models now store those)
-1. Long-term improvements:
+https://github.com/viatra/massif/issues?q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc[Open issues]
+
+Short-term highlights:
+
+ * Exporter should set port parameters during export (`.simulink` models now store those)
+ * Tracing/error reporting was improved, but still there is space to improve (e.g., option for fine-grained logging)
+ * (Some) unit tests are added to Massif, but not maintained (See https://github.com/viatra/massif/issues/1[Issue #1] and https://github.com/viatra/massif/tree/master/tests/hu.bme.mit.massif.simulink.api.tests[the corresponding project])
+
+Long-term highlights:
 
  * Stateflow support
  * Simscape support (https://github.com/viatra/massif/pull/139[a pull request for Massif 0.6.0 is here])
+ * Replacing blocking calls to MATLAB with non-blocking calls (the question is if the API/Connector is capable of handling simultaneous calls)
