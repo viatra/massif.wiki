@@ -8,6 +8,7 @@ To do so, you need to
 2. Set the `-Dorg.osgi.framework.bootdelegation=com.mathworks.*` and `-Dosgi.parentClassloader=ext` Java VM arguments when starting Massif to prevent issues caused by different classloaders
 3. Provide the `-Djava.library.path=$MATLAB_ROOT/bin/glnxa64/` Java VM argument to let Massif find the `libnativemvm.so` dynamic library required by the engine
 
+If you would like to use the matlabengine connector from plain java application, please use the massif/maven/massif-matlabengine/ . In this case, _MATLABROOT_ must be set as an environmental variable pointing to your MATLAB root folder containing the /bin folder (for example: C:\Program Files\MATLAB\R2018b).  
 
 ## Command Evaluation Server (MatlabServer)
 Another option is to use an RMI client-server based solution to execute Matlab commands programmatically. This option can be selected under the preference page shown in the figure below.
