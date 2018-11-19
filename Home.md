@@ -14,3 +14,5 @@ You can also read about our [[OSLC based|OSLCAdaptorGuide]] Simulink explorer.
 ## For developers
 
 Read the [[developer guide|Developer Guide]] on how to contribute to Massif.
+
+[[Planning]]: list of ideas for improvement
