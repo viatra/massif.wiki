@@ -8,3 +8,6 @@
 * [Add tracing to Simulink API](https://github.com/viatra/massif/issues/34)
 * [Support connector-specific preference settings](https://github.com/viatra/massif/issues/40)
 * [Support for Stateflow](https://github.com/viatra/massif/issues/55)
+* [Create performace benchmarks for importer](https://github.com/viatra/massif/issues/91)
+* [Create performace benchmarks for exporter](https://github.com/viatra/massif/issues/92)
+* 
