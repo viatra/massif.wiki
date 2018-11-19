@@ -10,4 +10,4 @@
 * [Support for Stateflow](https://github.com/viatra/massif/issues/55)
 * [Create performace benchmarks for importer](https://github.com/viatra/massif/issues/91)
 * [Create performace benchmarks for exporter](https://github.com/viatra/massif/issues/92)
-* 
+* [Optimize calls to MATLAB to improve performance](https://github.com/viatra/massif/issues/101)
