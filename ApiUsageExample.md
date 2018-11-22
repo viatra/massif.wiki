@@ -1,6 +1,6 @@
 # API usage example
 
-To demonstrate the programatic use of the Massif API, an introductory example project is placed under the `massif/examples/hu.bme.mit.massif.examples.api` project. In the following sections code fragments are from the corresponding example classes.
+To demonstrate the programmatic use of the Massif API, an introductory example project is placed under the `massif/examples/hu.bme.mit.massif.examples.api` project. In the following sections code fragments are from the corresponding example classes.
 
 ## Prerequisites
 
@@ -42,7 +42,7 @@ First a ModelObject is created that represents a model in Simulink. It is parame
 model.registerApplicableFilters("famfilter");
 importer.traverseAndCreateEMFModel(ImportMode.FLATTENING);
 ```
-The before the import filters can be registered to the ModelObject. They can be used to exclude some blocks from being exported. In the example, "famfilter" refers to a filter that skips importing the subblocks of subsysems with Tag value of "FAM Leaf".
+The before the import filters can be registered to the ModelObject. They can be used to exclude some blocks from being exported. In the example, "famfilter" refers to a filter that skips importing the subblocks of subsystems with Tag value of "FAM Leaf".
 
 The import process is then initiated with the `traverseAndCreateEMFModel` method of the importer.
 
@@ -59,7 +59,7 @@ Exporter exporter = new Exporter();
 SimulinkModel loadedModel = exporter.loadSimulinkModel(/*Model path with name as string comes here*/);
 exporter.export(loadedModel, commandFactory);		
 ```
-It simpli loads the EMF representation from the specified location, then exports it using a specified command factory.
+It simply loads the EMF representation from the specified location, then exports it using a specified command factory.
 
 To save the model in Matlab, an explicit save has to be done:
 ```java
