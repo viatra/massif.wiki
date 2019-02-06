@@ -27,7 +27,8 @@ We recommend using [Oomph](https://www.eclipse.org/oomph) for deploying a new Ma
 2. Once your new and shiny Eclipse starts, Oomph will once again pop up a wizard for completing the startup tasks.
    * Just click next and you will have your workspace prepared nice and easy.
    * After it completes, click Finish.
-3. Finally, if you want, do some additional optional steps:
+3. Right click `matlab.engine.api.bundle`, select Properties, and in Resource > Linked Resources > Path Variables, edit `MATLAB_ROOT` to point to your MATLAB installation folder
+4. Finally, if you want, do some additional optional steps:
    * In the local menu of Package Explorer, set Top level elements to Working sets and click OK on the presented list.
    * Open the following views (with Window/Show view):
      * Mylyn: Task lists, Builds (if you added the `Mylyn and Sonar` subproject)
