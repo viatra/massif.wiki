@@ -21,6 +21,7 @@ We recommend using [Oomph](https://www.eclipse.org/oomph) for deploying a new Ma
       * HTTP read-only (unless you have commit rights to the repo)
       * Your GitHub user ID, password and Git User name are needed for accessing the issue list and proper copyright templates. Don't worry, passwords are not stored in plain text and are not visible to others.
       * The main source is Java 7 compatible, but the OSLC adapter uses Java 8, so it's best if you have both versions available. However, you may select `JRE 1.8 Location` for Java 7 if you want.
+      * Target platform: Oxygen
    * Click next, you can see the tasks that will be executed
    * Click next and wait for the downloads and preparations to finish.
 2. Once your new and shiny Eclipse starts, Oomph will once again pop up a wizard for completing the startup tasks.
