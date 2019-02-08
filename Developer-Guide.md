@@ -56,7 +56,7 @@ We recommend using [Oomph](https://www.eclipse.org/oomph) for deploying a new Ma
 ```
 * Run
 ```
-export MATLABROOT=<your MATLAB installation folder>
+export MATLABROOT=[your MATLAB installation folder]
 cd releng/hu.bme.mit.massif.parent
 mvn clean verify
 ```
