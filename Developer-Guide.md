@@ -37,6 +37,24 @@ We recommend using [Oomph](https://www.eclipse.org/oomph) for deploying a new Ma
 
 ## Building
 
+* Create `~/.m2/toolchains.xml` with this content:
+```
+<?xml version="1.0" encoding="UTF8"?>
+<toolchains>
+  <toolchain>
+    <type>jdk</type>
+    <provides>
+      <version>1.8</version>
+      <vendor>sun</vendor>
+      <id>JavaSE-1.8</id>
+    </provides>
+    <configuration>
+      <jdkHome>[your JDK 1.8 installation folder]</jdkHome>
+    </configuration>
+  </toolchain>
+</toolchains>
+```
+* Run
 ```
 export MATLABROOT=<your MATLAB installation folder>
 cd releng/hu.bme.mit.massif.parent
