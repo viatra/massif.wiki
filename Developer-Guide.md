@@ -34,3 +34,11 @@ We recommend using [Oomph](https://www.eclipse.org/oomph) for deploying a new Ma
      * Mylyn: Task lists, Builds (if you added the `Mylyn and Sonar` subproject)
      * Git: Git repositories
      * General: Properties
+
+## Building
+
+```
+export MATLABROOT=<your MATLAB installation folder>
+cd releng/hu.bme.mit.massif.parent
+mvn clean verify
+```
