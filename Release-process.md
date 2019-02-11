@@ -5,4 +5,7 @@
 * Update links in [readme](https://github.com/viatra/massif/blob/master/docs/hu.bme.mit.massif.doc/src/main/asciidoc/overview.asciidoc#update-site)
 * Add tag
 * [Add GitHub release](https://github.com/viatra/massif/releases/new)
-* Bump version
+* Bump version:
+```
+mvn org.eclipse.tycho:tycho-versions-plugin:set-version -DnewVersion=[new version]
+```
