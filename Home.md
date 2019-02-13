@@ -4,4 +4,6 @@ Welcome to the Massif wiki!
 
 Read the [[developer guide|Developer Guide]] on how to contribute to Massif.
 
+CI Build on Jenkins: https://build.incquerylabs.com/jenkins/job/Massif/job/master/
+
 [[Planning]]: list of ideas for improvement
